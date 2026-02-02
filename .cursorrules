@@ -1,0 +1,50 @@
+# 富爸爸财务自由App - Cursor AI 约束文件
+
+## 核心设计原则
+
+### 严禁实现的功能
+- ❌ 永远不要计算或显示净资产（Net Worth）
+- ❌ 永远不要计算或显示总资产（Total Assets）
+- ❌ 永远不要计算或显示投资组合价值（Portfolio Value）
+- ❌ 永远不要显示账户余额（Balance）
+- ❌ 永远不要实现任何与资产市值相关的功能
+
+### 必须遵循的设计
+- ✅ 只追踪现金流：被动收入（passive_income）和必要支出（essential_expense）
+- ✅ 只计算财务自由率：被动收入 / 必要支出
+- ✅ 只显示现金流相关的指标
+- ✅ 本地优先（Local-First）架构
+- ✅ 极简同步协议（Last-Write-Wins）
+
+## 数据模型约束
+
+### 交易类型
+只允许两种类型：
+- `passive_income`：被动收入
+- `essential_expense`：必要支出
+
+禁止使用：
+- `income` / `expense`（太宽泛）
+- `asset` / `liability`（关注市值而非现金流）
+
+## 代码审查检查点
+
+在生成或修改代码时，请检查：
+1. 是否包含禁止的术语（net worth, total assets, 净资产等）
+2. 是否只使用 `passive_income` 和 `essential_expense` 类型
+3. 是否只计算现金流相关的指标
+4. 是否遵循 Local-First 架构
+
+## 示例
+
+### ✅ 正确
+```typescript
+const freedomRatio = calculateFreedomRatio(transactions);
+const cashFlowGap = calculateCashFlowGap(transactions);
+```
+
+### ❌ 错误
+```typescript
+const netWorth = calculateNetWorth(transactions); // 禁止
+const totalAssets = calculateTotalAssets(transactions); // 禁止
+```

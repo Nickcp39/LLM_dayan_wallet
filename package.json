@@ -1,0 +1,21 @@
+{
+  "name": "goose-ledger",
+  "version": "1.0.0",
+  "description": "GooseLedger - A modern wallet solution by goose",
+  "main": "index.js",
+  "scripts": {
+    "start": "echo 'GooseLedger starting...'"
+  },
+  "keywords": [
+    "wallet",
+    "goose",
+    "gooseledger"
+  ],
+  "author": "goose",
+  "license": "ISC",
+  "brand": {
+    "name": "goose",
+    "product": "GooseLedger",
+    "trademark": "goose GooseLedger"
+  }
+}

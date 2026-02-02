@@ -1,0 +1,45 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  /* 防止移动端双击缩放 */
+  touch-action: manipulation;
+  /* 优化移动端滚动 */
+  -webkit-overflow-scrolling: touch;
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
+    monospace;
+}
+
+/* 移动端优化 */
+@media (max-width: 640px) {
+  /* 确保输入框在移动端有足够大的点击区域 */
+  input, select, textarea, button {
+    font-size: 16px !important; /* 防止iOS自动缩放 */
+    min-height: 44px; /* 最小触摸目标尺寸 */
+  }
+  
+  /* 优化滚动条 */
+  ::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+  }
+}
+
+/* 触摸设备优化 */
+@media (hover: none) and (pointer: coarse) {
+  /* 触摸设备上增加按钮点击区域 */
+  button {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}

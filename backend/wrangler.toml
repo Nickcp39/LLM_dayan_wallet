@@ -1,0 +1,11 @@
+name = "dayan-wallet-api"
+compatibility_date = "2024-01-01"
+main = "src/index.ts"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "dayan-wallet-db"
+database_id = "your-database-id"
+
+[vars]
+JWT_SECRET = "your-secret-key-change-in-production"

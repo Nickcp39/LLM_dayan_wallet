@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>创建 PWA 图标</title>
+</head>
+<body>
+    <h1>创建 PWA 图标</h1>
+    <p>这个页面可以帮助你创建简单的占位图标。</p>
+    
+    <canvas id="canvas192" width="192" height="192"></canvas>
+    <canvas id="canvas512" width="512" height="512"></canvas>
+    
+    <br><br>
+    <button onclick="createIcons()">生成图标</button>
+    <button onclick="downloadIcons()">下载图标</button>
+    
+    <script>
+        function createIcons() {
+            // 创建 192x192 图标
+            const canvas192 = document.getElementById('canvas192');
+            const ctx192 = canvas192.getContext('2d');
+            ctx192.fillStyle = '#2563eb';
+            ctx192.fillRect(0, 0, 192, 192);
+            ctx192.fillStyle = '#ffffff';
+            ctx192.font = 'bold 80px Arial';
+            ctx192.textAlign = 'center';
+            ctx192.textBaseline = 'middle';
+            ctx192.fillText('💰', 96, 96);
+            
+            // 创建 512x512 图标
+            const canvas512 = document.getElementById('canvas512');
+            const ctx512 = canvas512.getContext('2d');
+            ctx512.fillStyle = '#2563eb';
+            ctx512.fillRect(0, 0, 512, 512);
+            ctx512.fillStyle = '#ffffff';
+            ctx512.font = 'bold 200px Arial';
+            ctx512.textAlign = 'center';
+            ctx512.textBaseline = 'middle';
+            ctx512.fillText('💰', 256, 256);
+        }
+        
+        function downloadIcons() {
+            // 下载 192x192
+            const canvas192 = document.getElementById('canvas192');
+            canvas192.toBlob(function(blob) {
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'pwa-192x192.png';
+                a.click();
+                URL.revokeObjectURL(url);
+            });
+            
+            // 下载 512x512
+            setTimeout(() => {
+                const canvas512 = document.getElementById('canvas512');
+                canvas512.toBlob(function(blob) {
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = 'pwa-512x512.png';
+                    a.click();
+                    URL.revokeObjectURL(url);
+                });
+            }, 500);
+        }
+        
+        // 页面加载时自动创建
+        window.onload = createIcons;
+    </script>
+</body>
+</html>
